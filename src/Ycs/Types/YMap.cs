@@ -27,7 +27,7 @@ namespace Ycs
     /// <summary>
     /// A shared Map implementation.
     /// </summary>
-    public class YMap : AbstractType, IEnumerable<KeyValuePair<string, object>>
+    public partial class YMap : AbstractType, IEnumerable<KeyValuePair<string, object>>
     {
         internal const int YMapRefId = 1;
 
