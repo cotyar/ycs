@@ -123,7 +123,7 @@ namespace Ycs
             return sb.ToString();
         }
 
-        public string ToJson() => ToString();
+        public override object ToJson() => ToString();
 
         internal override void Write(IUpdateEncoder encoder)
         {

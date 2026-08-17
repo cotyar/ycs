@@ -256,7 +256,7 @@ namespace Ycs
             return sb.ToString();
         }
 
-        public string ToJson() => ToString();
+        public override object ToJson() => ToString();
 
         /// <summary>
         /// Inserts new content at an index.
