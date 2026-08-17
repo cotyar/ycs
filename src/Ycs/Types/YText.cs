@@ -328,7 +328,7 @@ namespace Ycs
     /// <summary>
     /// Type that represents text with formatting information.
     /// </summary>
-    public class YText : YArrayBase
+    public partial class YText : YArrayBase
     {
         private class ItemTextListPosition
         {

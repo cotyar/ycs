@@ -38,7 +38,7 @@ namespace Ycs
         public object OldValue;
     }
 
-    public class YEvent
+    public partial class YEvent
     {
         private ChangesCollection _changes = null;
 

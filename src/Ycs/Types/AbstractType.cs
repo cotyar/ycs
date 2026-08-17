@@ -34,7 +34,7 @@ namespace Ycs
         public Transaction Transaction { get; }
     }
 
-    public class AbstractType
+    public partial class AbstractType
     {
         internal Item _item = null;
         internal Item _start = null;

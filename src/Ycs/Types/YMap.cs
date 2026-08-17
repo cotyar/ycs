@@ -13,7 +13,7 @@ namespace Ycs
     /// <summary>
     /// Event that describes changes on a YMap.
     /// </summary>
-    public class YMapEvent : YEvent
+    public partial class YMapEvent : YEvent
     {
         public readonly ISet<string> KeysChanged;
 

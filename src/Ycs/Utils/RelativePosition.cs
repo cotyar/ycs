@@ -21,7 +21,7 @@ namespace Ycs
     /// <br/>
     /// Only one property must be defined.
     /// </summary>
-    internal class RelativePosition : IEquatable<RelativePosition>
+    internal partial class RelativePosition : IEquatable<RelativePosition>
     {
         public readonly ID? Item;
         public readonly ID? TypeId;

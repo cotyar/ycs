@@ -17,7 +17,7 @@ namespace Ycs
         }
     }
 
-    public class YArray : YArrayBase
+    public partial class YArray : YArrayBase
     {
         public const byte YArrayRefId = 0;
 

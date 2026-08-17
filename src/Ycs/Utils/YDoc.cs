@@ -12,7 +12,7 @@ using System.Linq;
 
 namespace Ycs
 {
-    public class YDocOptions
+    public partial class YDocOptions
     {
         private static Predicate<Item> DefaultPredicate = (item) => true;
 

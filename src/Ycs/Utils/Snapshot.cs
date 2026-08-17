@@ -11,7 +11,7 @@ using System.Linq;
 
 namespace Ycs
 {
-    public sealed class Snapshot : IEquatable<Snapshot>
+    public sealed partial class Snapshot : IEquatable<Snapshot>
     {
         internal readonly DeleteSet DeleteSet;
         internal readonly IDictionary<long, long> StateVector;
