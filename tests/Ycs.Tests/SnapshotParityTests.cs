@@ -193,7 +193,7 @@ namespace Ycs
             doc.GetText().Insert(0, "x");
             var snap = doc.CreateSnapshot();
 
-            Assert.ThrowsException<Exception>(() => doc.CreateDocFromSnapshot(snap));
+            Assert.ThrowsException<InvalidOperationException>(() => doc.CreateDocFromSnapshot(snap));
         }
 
         [TestMethod]

@@ -158,14 +158,7 @@ namespace Ycs
             Assert.AreEqual("prelim", el.GetAttribute("class"));
             Assert.IsFalse(el.HasAttribute("temp"));
 
-            // NOTE: 'el.Length' is intentionally not asserted here. Flushing prelim *list* content
-            // synchronously inside 'Integrate' -- itself nested inside the outer Insert's own
-            // 'Item.Integrate' call -- hits a pre-existing 'AbstractType.Length' double-counting bug
-            // shared by every Ycs list type (reproduced with a plain, unmodified 'YArray' nested the
-            // same way; the double count happens even though only one Item is ever created). It lives
-            // in 'Item.cs' / 'Transaction.cs', both outside this change's file ownership. The actual
-            // list content is unaffected -- it walks the real linked list, not the counter -- which is
-            // what's asserted below.
+            Assert.AreEqual(1, el.Length);
             Assert.AreEqual(1, el.ToArray().Count);
             Assert.AreEqual("child", el.Get(0).ToString());
             Assert.AreEqual("<div class=\"prelim\">child</div>", el.ToString());

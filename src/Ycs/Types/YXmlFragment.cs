@@ -177,8 +177,14 @@ namespace Ycs
         internal override void Integrate(YDoc doc, Item item)
         {
             base.Integrate(doc, item);
-            Insert(0, _prelimContent);
+
+            // Clear '_prelimContent' *before* flushing it: 'Length' falls back to the prelim count
+            // while it is non-null, and 'Item.Integrate' bumps 'Parent.Length' through that same
+            // virtual getter, so a stale prelim count makes every integrated item count twice.
+            // Same fix as YArray.Integrate.
+            var prelimContent = _prelimContent;
             _prelimContent = null;
+            Insert(0, prelimContent);
         }
 
         internal override AbstractType InternalCopy()

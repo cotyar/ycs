@@ -309,9 +309,10 @@ namespace Ycs
                         while (delta.Count > 0)
                         {
                             var lastOp = delta[delta.Count - 1];
-                            if (lastOp.Retain != null && lastOp.Attributes != null)
+                            if (lastOp.Retain != null && lastOp.Attributes == null)
                             {
-                                // Retain delta's if they don't assign attributes.
+                                // Drop trailing retains that don't assign attributes; a retain that
+                                // *does* carry attributes is a real formatting op and must survive.
                                 delta.RemoveAt(delta.Count - 1);
                             }
                             else

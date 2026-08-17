@@ -60,7 +60,7 @@ namespace Ycs
             if (originDoc.Gc)
             {
                 // We should try to restore a GC-ed document, because some of the restored items might have their content deleted.
-                throw new Exception("originDoc must not be garbage collected");
+                throw new InvalidOperationException("Garbage collection must be disabled in the origin document.");
             }
 
             var update = EncodeRestoreUpdateV2(originDoc, DeleteSet, StateVector);
