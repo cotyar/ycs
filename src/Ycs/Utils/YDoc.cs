@@ -12,7 +12,7 @@ using System.Linq;
 
 namespace Ycs
 {
-    public partial class YDocOptions
+    public class YDocOptions
     {
         private static Predicate<Item> DefaultPredicate = (item) => true;
 
@@ -66,7 +66,7 @@ namespace Ycs
     /// <summary>
     /// Yjs instance handles the state of shared data.
     /// </summary>
-    public class YDoc
+    public partial class YDoc
     {
         private readonly YDocOptions _opts;
 
